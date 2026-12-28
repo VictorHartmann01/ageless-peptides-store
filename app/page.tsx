@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getAdminClient } from '../lib/commerce/server';
 import MobileMenu from './components/MobileMenu';
+import AgeLessAppsSection from './components/AgeLessAppsSection';
 // Freely licensed Unsplash editorial imagery; no fictional AgeLess packaging or product claims.
 const hero = '/images/ageless/hero-couple.webp';
 
@@ -51,6 +52,7 @@ export default async function Home() {
         <div className="alv2-category-photo" style={{backgroundImage:`url("${item.image}"), url("${item.fallback}"), linear-gradient(135deg, #24465a, #bdad88)`}} role="img" aria-label={item.title}/><div className="alv2-category-overlay"/><div className="alv2-category-content"><span>{item.eyebrow}</span><h3>{item.title}</h3><p>{item.text}</p><b>Produkte entdecken <span aria-hidden="true">→</span></b></div>
       </Link>)}</div>
     </section>
+    <AgeLessAppsSection />
     <section className="alv2-products" aria-labelledby="alv2-products-heading">
       <div className="alv2-section-head"><div><span className="alv2-overline">AGELESS PRODUKTAUSWAHL</span><h2 id="alv2-products-heading">{offers.length ? "Aktuell im Shop." : "Ihre Auswahl beginnt hier."}</h2></div><Link href="/shop/angebote">Alle bestellbaren Angebote <span aria-hidden="true">↗</span></Link></div>
       {offers.length > 0 ? <div className="alv2-product-grid">{offers.map((item) => <article className="alv2-product-card" key={item.id}>
